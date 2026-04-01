@@ -1,4 +1,4 @@
-<h1 align="center">TuneFlow-Music-Streaming-Platfore ✨</h1>
+<h1 align="center">TuneFlow-Music-Streaming-Platform ✨</h1>
 
 About This Course:
 
