@@ -13,10 +13,14 @@ export const getAllSongs = async (req, res, next) => {
 
 export const getFeaturedSongs = async (req, res, next) => {
 	try {
-		// fetch 6 random songs using mongodb's aggregation pipeline
-		const songs = await Song.aggregate([
+		const foshoSong = await Song.findOne({ title: /fosho/i }).select("_id title artist imageUrl audioUrl");
+		const sampleSize = foshoSong ? 5 : 6;
+		const query = foshoSong ? { _id: { $ne: foshoSong._id } } : {};
+
+		const randomSongs = await Song.aggregate([
+			{ $match: query },
 			{
-				$sample: { size: 6 },
+				$sample: { size: sampleSize },
 			},
 			{
 				$project: {
@@ -29,6 +33,7 @@ export const getFeaturedSongs = async (req, res, next) => {
 			},
 		]);
 
+		const songs = foshoSong ? [foshoSong, ...randomSongs] : randomSongs;
 		res.json(songs);
 	} catch (error) {
 		next(error);
@@ -37,9 +42,14 @@ export const getFeaturedSongs = async (req, res, next) => {
 
 export const getMadeForYouSongs = async (req, res, next) => {
 	try {
-		const songs = await Song.aggregate([
+		const foshoSong = await Song.findOne({ title: /fosho/i }).select("_id title artist imageUrl audioUrl");
+		const sampleSize = foshoSong ? 3 : 4;
+		const query = foshoSong ? { _id: { $ne: foshoSong._id } } : {};
+
+		const randomSongs = await Song.aggregate([
+			{ $match: query },
 			{
-				$sample: { size: 4 },
+				$sample: { size: sampleSize },
 			},
 			{
 				$project: {
@@ -52,6 +62,7 @@ export const getMadeForYouSongs = async (req, res, next) => {
 			},
 		]);
 
+		const songs = foshoSong ? [foshoSong, ...randomSongs] : randomSongs;
 		res.json(songs);
 	} catch (error) {
 		next(error);

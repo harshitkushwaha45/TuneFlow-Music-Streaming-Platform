@@ -131,6 +131,13 @@ const songs = [
 		audioUrl: "/songs/18.mp3",
 		duration: 29, // 0:29
 	},
+	{
+		title: "Fosho",
+		artist: "Guru Randhawa",
+		imageUrl: "/cover-images/fosho.jpg",
+		audioUrl: "/songs/fosho.mp3",
+		duration: 137, // 2:17
+	},
 ];
 
 const seedSongs = async () => {

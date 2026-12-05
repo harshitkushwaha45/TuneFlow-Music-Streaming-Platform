@@ -127,6 +127,14 @@ const seedDatabase = async () => {
 				plays: Math.floor(Math.random() * 5000),
 				duration: 17, // 0:17
 			},
+			{
+				title: "Fosho",
+				artist: "Guru Randhawa",
+				imageUrl: "/cover-images/fosho.jpg",
+				audioUrl: "/songs/fosho.mp3",
+				plays: Math.floor(Math.random() * 5000),
+				duration: 137, // 2:17
+			},
 		]);
 
 		// Create albums with references to song IDs
@@ -158,6 +166,13 @@ const seedDatabase = async () => {
 				imageUrl: "/albums/4.jpg",
 				releaseYear: 2024,
 				songs: createdSongs.slice(11, 14).map((song) => song._id),
+			},
+			{
+				title: "FOSHO",
+				artist: "Guru Randhawa",
+				imageUrl: "/cover-images/fosho.jpg",
+				releaseYear: 2026,
+				songs: [createdSongs[14]._id],
 			},
 		];
 
